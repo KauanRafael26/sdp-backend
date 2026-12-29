@@ -5,3 +5,6 @@ exclude = [".venv", "migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
+
+[tool.pyright]
+reportIncompatibleVariableOverride = "none"
