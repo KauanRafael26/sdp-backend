@@ -21,7 +21,7 @@ class IsDiretorOrAdmin(permissions.BasePermission):
     return bool(
       request.user
       and request.user.is_authenticated
-      and getattr(request.user, "nivel-acesso", None) in DIRETOR_OR_ADMIN_ROLES
+      and getattr(request.user, "nivel_acesso", None) in DIRETOR_OR_ADMIN_ROLES
     )
 
 
@@ -42,10 +42,10 @@ class IsOwnerOrDiretorReadOnly(permissions.BasePermission):
   def has_permission(self, request, view):
     return bool(request.user and request.user.is_authenticated)
 
-  def had_object_permission(self, request, view, obj):
+  def has_object_permission(self, request, view, obj):
     if not request.user or not request.user.is_authenticated:
       return False
-    if obj.usuario_id == request.user.id:
+    if obj.usuario_id == request.user.pk:
       return True
     if request.method in permissions.SAFE_METHODS:
       return getattr(request.user, "nivel_acesso", None) in DIRETOR_OR_ADMIN_ROLES
